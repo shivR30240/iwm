@@ -15,13 +15,33 @@ export default function TrendChart({ data }: TrendChartProps) {
   return (
     <ResponsiveContainer width="100%" height="100%">
       <LineChart data={formatted} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#e5e5e5" />
-        <XAxis dataKey="date" tick={{ fontSize: 11 }} />
-        <YAxis tick={{ fontSize: 11 }} />
-        <Tooltip />
-        <Legend />
-        <Line type="monotone" dataKey="created" name="New" stroke="#e15759" strokeWidth={2} dot={false} />
-        <Line type="monotone" dataKey="resolved" name="Resolved" stroke="#2e7d32" strokeWidth={2} dot={false} />
+        <CartesianGrid strokeDasharray="3 3" stroke="#27272a" vertical={false} />
+        <XAxis 
+          dataKey="date" 
+          tick={{ fontSize: 11, fill: '#a1a1aa' }} 
+          axisLine={{ stroke: '#27272a' }}
+          tickLine={{ stroke: '#27272a' }}
+        />
+        <YAxis 
+          tick={{ fontSize: 11, fill: '#a1a1aa' }} 
+          axisLine={{ stroke: '#27272a' }}
+          tickLine={{ stroke: '#27272a' }}
+        />
+        <Tooltip
+          contentStyle={{
+            backgroundColor: '#1a1a1a',
+            border: '1px solid #27272a',
+            borderRadius: '12px',
+            color: '#fafafa',
+            fontSize: '12px',
+          }}
+          labelStyle={{ color: '#a1a1aa' }}
+        />
+        <Legend 
+          wrapperStyle={{ fontSize: '12px', color: '#a1a1aa' }}
+        />
+        <Line type="monotone" dataKey="created" name="New" stroke="#ef4444" strokeWidth={2} dot={false} />
+        <Line type="monotone" dataKey="resolved" name="Resolved" stroke="#00d4aa" strokeWidth={2} dot={false} />
       </LineChart>
     </ResponsiveContainer>
   );

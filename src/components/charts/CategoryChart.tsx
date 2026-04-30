@@ -2,7 +2,7 @@
 
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from "recharts";
 
-const COLORS = ["#4E79A7", "#F28E2B", "#E15759", "#76B7B2", "#59A14F", "#EDC948", "#B07AA1", "#FF9DA7", "#9C755F", "#BAB0AC"];
+const COLORS = ["#00d4aa", "#3b82f6", "#f59e0b", "#ef4444", "#8b5cf6", "#ec4899", "#14b8a6", "#f97316"];
 
 interface CategoryChartProps {
   data: { name: string; value: number }[];
@@ -16,18 +16,30 @@ export default function CategoryChart({ data }: CategoryChartProps) {
           data={data}
           cx="50%"
           cy="50%"
-          innerRadius={60}
-          outerRadius={100}
-          paddingAngle={2}
+          innerRadius={70}
+          outerRadius={110}
+          paddingAngle={3}
           dataKey="value"
-          label={({ name, percent }) => `${name} ${((percent ?? 0) * 100).toFixed(0)}%`}
-          labelLine={true}
+          stroke="#0a0a0a"
+          strokeWidth={2}
         >
           {data.map((_, index) => (
             <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
           ))}
         </Pie>
-        <Tooltip />
+        <Tooltip
+          contentStyle={{
+            backgroundColor: '#1a1a1a',
+            border: '1px solid #27272a',
+            borderRadius: '12px',
+            color: '#fafafa',
+            fontSize: '12px',
+          }}
+          formatter={(value: number, name: string) => [value, name]}
+        />
+        <Legend 
+          formatter={(value) => <span style={{ color: '#a1a1aa', fontSize: '12px' }}>{value}</span>}
+        />
       </PieChart>
     </ResponsiveContainer>
   );

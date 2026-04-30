@@ -2,7 +2,7 @@
 
 import { useAuth } from "@/lib/auth/context";
 import { Button } from "@/components/ui/Button";
-import { LogOut, Bell, Menu } from "lucide-react";
+import { LogOut, Bell, Menu, X, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
 import type { SidebarItem } from "./Sidebar";
@@ -20,32 +20,39 @@ export function TopBar({ sidebarItems }: TopBarProps) {
 
   return (
     <>
-      <header className="flex h-16 items-center justify-between border-b border-[var(--color-border)] bg-white px-4 lg:px-6">
-        <div className="flex items-center gap-3">
+      <header className="flex h-16 items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-card)] px-4 lg:px-6">
+        <div className="flex items-center gap-4">
           {sidebarItems && (
-            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-[var(--color-muted)] lg:hidden" aria-label="Toggle menu">
+            <button 
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)} 
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-muted)] text-[var(--color-foreground)] transition-colors hover:bg-[var(--color-border)] lg:hidden" 
+              aria-label="Toggle menu"
+            >
               <Menu className="h-5 w-5" />
             </button>
           )}
           <Breadcrumbs />
         </div>
         <div className="flex items-center gap-3">
-          <button className="relative flex h-9 w-9 items-center justify-center rounded-lg hover:bg-[var(--color-muted)]" aria-label="Notifications">
+          <button 
+            className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-muted)] transition-colors hover:bg-[var(--color-border)]" 
+            aria-label="Notifications"
+          >
             <Bell className="h-5 w-5 text-[var(--color-muted-foreground)]" />
-            <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-[var(--color-danger)]" />
+            <span className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-[var(--color-danger)] ring-2 ring-[var(--color-card)]" />
           </button>
           {user && (
-            <div className="hidden items-center gap-2 sm:flex">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-primary)] text-xs font-bold text-white">
+            <div className="hidden items-center gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-muted)] px-3 py-2 sm:flex">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[var(--color-accent)] to-[var(--color-accent-dark)] text-xs font-bold text-[var(--color-primary)]">
                 {user.name.split(" ").map(n => n[0]).join("").slice(0, 2)}
               </div>
               <div className="text-left">
-                <p className="text-sm font-medium leading-tight">{user.name}</p>
+                <p className="text-sm font-medium text-[var(--color-foreground)] leading-tight">{user.name}</p>
                 <p className="text-xs text-[var(--color-muted-foreground)] capitalize">{user.role.replace(/_/g, " ")}</p>
               </div>
             </div>
           )}
-          <Button variant="ghost" size="sm" onClick={logout}>
+          <Button variant="ghost" size="sm" onClick={logout} className="rounded-xl">
             <LogOut className="h-4 w-4" />
             <span className="hidden sm:inline">Logout</span>
           </Button>
@@ -55,27 +62,42 @@ export function TopBar({ sidebarItems }: TopBarProps) {
       {/* Mobile sidebar drawer */}
       {mobileMenuOpen && sidebarItems && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-black/50" onClick={() => setMobileMenuOpen(false)} />
-          <div className="absolute left-0 top-0 h-full w-64 bg-white shadow-xl">
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setMobileMenuOpen(false)} />
+          <div className="absolute left-0 top-0 h-full w-72 bg-[var(--color-card)] shadow-2xl animate-fade-in">
             <div className="flex h-16 items-center justify-between border-b border-[var(--color-border)] px-4">
-              <span className="font-bold text-[var(--color-primary)]">Menu</span>
-              <button onClick={() => setMobileMenuOpen(false)} className="h-8 w-8 flex items-center justify-center rounded hover:bg-[var(--color-muted)]">
-                &times;
+              <span className="font-semibold text-[var(--color-foreground)]">Navigation</span>
+              <button 
+                onClick={() => setMobileMenuOpen(false)} 
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--color-muted-foreground)] hover:bg-[var(--color-muted)] hover:text-[var(--color-foreground)]"
+              >
+                <X className="h-5 w-5" />
               </button>
             </div>
-            <nav className="p-2">
-              {sidebarItems.map(item => (
-                <Link key={item.href} href={item.href} onClick={() => setMobileMenuOpen(false)}
-                  className={cn(
-                    "mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-                    pathname === item.href || pathname.startsWith(item.href + "/")
-                      ? "bg-[var(--color-primary)]/10 text-[var(--color-primary)]"
-                      : "text-[var(--color-muted-foreground)] hover:bg-[var(--color-muted)]"
-                  )}>
-                  <item.icon className="h-5 w-5" />
-                  {item.label}
-                </Link>
-              ))}
+            <nav className="p-3 space-y-1">
+              {sidebarItems.map(item => {
+                const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
+                return (
+                  <Link 
+                    key={item.href} 
+                    href={item.href} 
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={cn(
+                      "flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all",
+                      isActive
+                        ? "bg-[var(--color-accent)]/10 text-[var(--color-accent)]"
+                        : "text-[var(--color-muted-foreground)] hover:bg-[var(--color-muted)] hover:text-[var(--color-foreground)]"
+                    )}
+                  >
+                    <item.icon className="h-5 w-5" />
+                    <span className="flex-1">{item.label}</span>
+                    {item.badge !== undefined && item.badge > 0 && (
+                      <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--color-danger)] px-1.5 text-[10px] font-bold text-white">
+                        {item.badge > 99 ? "99+" : item.badge}
+                      </span>
+                    )}
+                  </Link>
+                );
+              })}
             </nav>
           </div>
         </div>
@@ -102,22 +124,24 @@ function Breadcrumbs() {
     tasks: "Tasks",
     heatmap: "Heatmap",
     "ivr-config": "IVR Config",
+    "call-logs": "Call Logs",
+    "call-stats": "Call Stats",
   };
 
   return (
     <nav aria-label="Breadcrumb" className="hidden sm:block">
-      <ol className="flex items-center gap-1 text-sm text-[var(--color-muted-foreground)]">
+      <ol className="flex items-center gap-1.5 text-sm">
         {segments.map((seg, i) => {
           const href = "/" + segments.slice(0, i + 1).join("/");
           const isLast = i === segments.length - 1;
           const label = labels[seg] || (seg.startsWith("IVC") ? seg : seg.charAt(0).toUpperCase() + seg.slice(1));
           return (
-            <li key={href} className="flex items-center gap-1">
-              {i > 0 && <span className="text-[var(--color-border)]">/</span>}
+            <li key={href} className="flex items-center gap-1.5">
+              {i > 0 && <ChevronRight className="h-4 w-4 text-[var(--color-border)]" />}
               {isLast ? (
                 <span className="font-medium text-[var(--color-foreground)]">{label}</span>
               ) : (
-                <Link href={href} className="hover:text-[var(--color-primary)] transition-colors">{label}</Link>
+                <Link href={href} className="text-[var(--color-muted-foreground)] hover:text-[var(--color-accent)] transition-colors">{label}</Link>
               )}
             </li>
           );

@@ -4,14 +4,14 @@ import { useState } from "react";
 import { useAuth } from "@/lib/auth/context";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { Phone, LogIn, Eye, EyeOff } from "lucide-react";
+import { Phone, LogIn, Eye, EyeOff, ArrowRight, Building2, Users } from "lucide-react";
 import Link from "next/link";
 
 const DEMO_ACCOUNTS = [
-  { email: "admin@imc.gov.in", password: "admin123", role: "Admin" },
-  { email: "rajesh.sharma@imc.gov.in", password: "dept123", role: "Dept Head (Water)" },
-  { email: "priya.verma@imc.gov.in", password: "officer123", role: "Officer (Water)" },
-  { email: "ramesh.yadav@imc.gov.in", password: "field123", role: "Field Staff (Water)" },
+  { email: "admin@imc.gov.in", password: "admin123", role: "Admin", icon: "shield" },
+  { email: "rajesh.sharma@imc.gov.in", password: "dept123", role: "Department Head", icon: "building" },
+  { email: "priya.verma@imc.gov.in", password: "officer123", role: "Officer", icon: "user" },
+  { email: "ramesh.yadav@imc.gov.in", password: "field123", role: "Field Staff", icon: "map" },
 ];
 
 export default function LoginPage() {
@@ -41,81 +41,159 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-screen bg-[var(--color-background)]">
       {/* Left - Branding */}
-      <div className="hidden lg:flex lg:w-1/2 flex-col justify-center bg-gradient-to-br from-[var(--color-primary)] via-[var(--color-primary-light)] to-[#1a8fa0] p-12 text-white">
-        <Link href="/" className="flex items-center gap-2 mb-12">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/20">
-            <Phone className="h-6 w-6 text-white" />
+      <div className="hidden lg:flex lg:w-1/2 flex-col justify-between p-12 relative overflow-hidden">
+        {/* Background effects */}
+        <div className="absolute inset-0 grid-pattern opacity-30" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[var(--color-accent)]/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-[var(--color-secondary)]/10 rounded-full blur-3xl" />
+        
+        <div className="relative">
+          <Link href="/" className="group inline-flex items-center gap-3">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--color-accent)] to-[var(--color-accent-dark)] shadow-lg shadow-[var(--color-accent)]/25 transition-transform group-hover:scale-105">
+              <Phone className="h-6 w-6 text-[var(--color-primary)]" />
+            </div>
+            <span className="text-xl font-bold text-[var(--color-foreground)]">Voice-Connect</span>
+          </Link>
+        </div>
+        
+        <div className="relative space-y-8">
+          <div>
+            <h1 className="font-[family-name:var(--font-hind)] text-5xl font-bold leading-tight text-[var(--color-foreground)]">
+              Manage Civic
+              <br />
+              <span className="text-gradient">Complaints</span>
+            </h1>
+            <p className="mt-4 text-lg text-[var(--color-muted-foreground)] max-w-md">
+              Track resolutions, serve citizens better through our integrated dashboard system.
+            </p>
           </div>
-          <span className="text-xl font-bold">Voice-Connect</span>
-        </Link>
-        <h1 className="font-[family-name:var(--font-hind)] text-4xl font-bold leading-tight">Indore&apos;s Voice-First<br />Civic Platform</h1>
-        <p className="mt-4 text-lg text-white/80 max-w-md">
-          Manage civic complaints, track resolutions, and serve citizens better through our integrated dashboard system.
-        </p>
-        <div className="mt-8 grid grid-cols-2 gap-4 max-w-sm">
-          <div className="rounded-lg bg-white/10 p-4">
-            <p className="text-2xl font-bold">60+</p>
-            <p className="text-sm text-white/70">Active Tickets</p>
+          
+          <div className="grid grid-cols-2 gap-4 max-w-sm">
+            <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-accent)]/10 text-[var(--color-accent)] mb-3">
+                <Building2 className="h-5 w-5" />
+              </div>
+              <p className="text-2xl font-bold text-[var(--color-foreground)]">60+</p>
+              <p className="text-sm text-[var(--color-muted-foreground)]">Active Tickets</p>
+            </div>
+            <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-success)]/10 text-[var(--color-success)] mb-3">
+                <Users className="h-5 w-5" />
+              </div>
+              <p className="text-2xl font-bold text-[var(--color-foreground)]">6</p>
+              <p className="text-sm text-[var(--color-muted-foreground)]">Departments</p>
+            </div>
           </div>
-          <div className="rounded-lg bg-white/10 p-4">
-            <p className="text-2xl font-bold">6</p>
-            <p className="text-sm text-white/70">Departments</p>
-          </div>
+        </div>
+        
+        <div className="relative">
+          <p className="text-sm text-[var(--color-muted-foreground)]">
+            &copy; {new Date().getFullYear()} Indore Municipal Corporation
+          </p>
         </div>
       </div>
 
       {/* Right - Login Form */}
-      <div className="flex flex-1 flex-col justify-center px-6 py-12 sm:px-12 lg:px-16">
+      <div className="flex flex-1 flex-col justify-center px-6 py-12 sm:px-12 lg:px-16 border-l border-[var(--color-border)]">
         <div className="mx-auto w-full max-w-sm">
-          <div className="mb-8 lg:hidden flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--color-primary)]">
-              <Phone className="h-5 w-5 text-white" />
-            </div>
-            <span className="text-lg font-bold text-[var(--color-primary)]">Voice-Connect</span>
+          {/* Mobile logo */}
+          <div className="mb-10 lg:hidden">
+            <Link href="/" className="group inline-flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--color-accent)] to-[var(--color-accent-dark)]">
+                <Phone className="h-5 w-5 text-[var(--color-primary)]" />
+              </div>
+              <span className="text-lg font-bold text-[var(--color-foreground)]">Voice-Connect</span>
+            </Link>
           </div>
 
-          <h2 className="font-[family-name:var(--font-hind)] text-2xl font-bold text-[var(--color-foreground)]">Staff Login</h2>
-          <p className="mt-1 text-sm text-[var(--color-muted-foreground)]">Sign in to access your dashboard</p>
+          <div className="mb-8">
+            <h2 className="font-[family-name:var(--font-hind)] text-3xl font-bold text-[var(--color-foreground)]">
+              Welcome back
+            </h2>
+            <p className="mt-2 text-[var(--color-muted-foreground)]">
+              Sign in to access your dashboard
+            </p>
+          </div>
 
-          <form onSubmit={handleSubmit} className="mt-8 space-y-4">
-            <Input label="Email" type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="your.name@imc.gov.in" />
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <Input 
+              label="Email" 
+              type="email" 
+              required 
+              value={email} 
+              onChange={e => setEmail(e.target.value)} 
+              placeholder="your.name@imc.gov.in" 
+            />
             <div className="relative">
-              <Input label="Password" type={showPassword ? "text" : "password"} required value={password} onChange={e => setPassword(e.target.value)} placeholder="Enter your password" />
-              <button type="button" onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-8 text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)]">
+              <Input 
+                label="Password" 
+                type={showPassword ? "text" : "password"} 
+                required 
+                value={password} 
+                onChange={e => setPassword(e.target.value)} 
+                placeholder="Enter your password" 
+              />
+              <button 
+                type="button" 
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-4 top-10 text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)] transition-colors"
+              >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
 
-            {error && <p className="text-sm text-[var(--color-danger)]">{error}</p>}
+            {error && (
+              <div className="rounded-xl bg-[var(--color-danger)]/10 border border-[var(--color-danger)]/20 px-4 py-3 text-sm text-[var(--color-danger)]">
+                {error}
+              </div>
+            )}
 
             <Button type="submit" size="lg" className="w-full" disabled={loading}>
-              {loading ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" /> : <LogIn className="h-4 w-4" />}
+              {loading ? (
+                <span className="h-5 w-5 animate-spin rounded-full border-2 border-[var(--color-primary)] border-t-transparent" />
+              ) : (
+                <LogIn className="h-5 w-5" />
+              )}
               {loading ? "Signing in..." : "Sign In"}
             </Button>
           </form>
 
           {/* Demo Accounts */}
-          <div className="mt-8 border-t border-[var(--color-border)] pt-6">
-            <p className="mb-3 text-xs font-medium text-[var(--color-muted-foreground)] uppercase tracking-wider">Demo Accounts</p>
-            <div className="space-y-2">
+          <div className="mt-10">
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-[var(--color-border)]" />
+              </div>
+              <div className="relative flex justify-center text-xs">
+                <span className="bg-[var(--color-background)] px-3 text-[var(--color-muted-foreground)] uppercase tracking-wider">
+                  Demo Accounts
+                </span>
+              </div>
+            </div>
+            
+            <div className="mt-6 grid grid-cols-2 gap-3">
               {DEMO_ACCOUNTS.map(acc => (
-                <button key={acc.email} onClick={() => fillDemo(acc)}
-                  className="flex w-full items-center justify-between rounded-lg border border-[var(--color-border)] px-3 py-2 text-left text-sm hover:bg-[var(--color-muted)] transition-colors cursor-pointer">
-                  <div>
-                    <p className="font-medium text-[var(--color-foreground)]">{acc.role}</p>
-                    <p className="text-xs text-[var(--color-muted-foreground)]">{acc.email}</p>
+                <button 
+                  key={acc.email} 
+                  onClick={() => fillDemo(acc)}
+                  className="group flex items-center gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] px-4 py-3 text-left transition-all hover:border-[var(--color-accent)]/30 hover:bg-[var(--color-muted)] cursor-pointer"
+                >
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium text-[var(--color-foreground)] truncate">{acc.role}</p>
+                    <p className="text-xs text-[var(--color-muted-foreground)] truncate">{acc.email.split("@")[0]}</p>
                   </div>
-                  <span className="text-xs text-[var(--color-primary)]">Use</span>
+                  <ArrowRight className="h-4 w-4 text-[var(--color-muted-foreground)] opacity-0 group-hover:opacity-100 transition-opacity" />
                 </button>
               ))}
             </div>
           </div>
 
-          <p className="mt-6 text-center text-xs text-[var(--color-muted-foreground)]">
-            <Link href="/" className="text-[var(--color-primary)] hover:underline">Back to home</Link>
+          <p className="mt-8 text-center text-sm text-[var(--color-muted-foreground)]">
+            <Link href="/" className="text-[var(--color-accent)] hover:text-[var(--color-accent-light)] transition-colors">
+              Back to home
+            </Link>
           </p>
         </div>
       </div>

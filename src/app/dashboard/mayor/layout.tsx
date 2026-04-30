@@ -18,7 +18,7 @@ export default function MayorLayout({ children }: { children: React.ReactNode })
         <Sidebar items={SIDEBAR_ITEMS} title="City Dashboard" />
         <div className="flex flex-1 flex-col overflow-hidden">
           <TopBar sidebarItems={SIDEBAR_ITEMS} />
-          <main className="flex-1 overflow-y-auto bg-[var(--color-muted)] p-4 lg:p-6">
+          <main className="flex-1 overflow-y-auto bg-[var(--color-background)] p-4 lg:p-6">
             {children}
           </main>
         </div>

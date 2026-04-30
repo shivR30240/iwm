@@ -3,7 +3,8 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Card } from "@/components/ui/Card";
-import { Phone, MessageCircle, ChevronDown } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { Phone, MessageCircle, ChevronDown, HelpCircle } from "lucide-react";
 import { useState } from "react";
 
 const FAQ_DATA = [
@@ -48,56 +49,67 @@ export default function FAQsPage() {
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h1 className="font-[family-name:var(--font-hind)] text-3xl font-bold text-[var(--color-foreground)]">FAQs & Support</h1>
-          <p className="mt-2 text-[var(--color-muted-foreground)]">Find answers to commonly asked questions</p>
-          <p className="text-sm text-[var(--color-muted-foreground)]">अक्सर पूछे जाने वाले प्रश्नों के उत्तर</p>
-        </div>
+      <main className="min-h-[calc(100vh-4rem)] bg-[var(--color-background)]">
+        <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <span className="inline-block rounded-full bg-[var(--color-info)]/10 px-4 py-1.5 text-sm font-medium text-[var(--color-info)] mb-4">
+              Help Center
+            </span>
+            <h1 className="font-[family-name:var(--font-hind)] text-4xl font-bold text-[var(--color-foreground)] sm:text-5xl">FAQs & Support</h1>
+            <p className="mt-4 text-[var(--color-muted-foreground)]">Find answers to commonly asked questions</p>
+            <p className="text-sm text-[var(--color-muted-foreground)]">अक्सर पूछे जाने वाले प्रश्नों के उत्तर</p>
+          </div>
 
-        {FAQ_DATA.map(section => (
-          <div key={section.category} className="mb-8">
-            <h2 className="mb-4 font-[family-name:var(--font-hind)] text-lg font-bold text-[var(--color-primary)]">{section.category}</h2>
-            <div className="space-y-2">
-              {section.items.map((item, i) => {
-                const key = `${section.category}-${i}`;
-                const isOpen = openIndex === key;
-                return (
-                  <div key={key} className="rounded-lg border border-[var(--color-border)] bg-white">
-                    <button
-                      onClick={() => setOpenIndex(isOpen ? null : key)}
-                      className="flex w-full items-center justify-between px-5 py-4 text-left text-sm font-medium text-[var(--color-foreground)] hover:bg-[var(--color-muted)]/50 transition-colors cursor-pointer"
-                      aria-expanded={isOpen}
-                    >
-                      {item.q}
-                      <ChevronDown className={`h-4 w-4 shrink-0 text-[var(--color-muted-foreground)] transition-transform ${isOpen ? "rotate-180" : ""}`} />
-                    </button>
-                    {isOpen && (
-                      <div className="border-t border-[var(--color-border)] px-5 py-4 text-sm text-[var(--color-muted-foreground)] leading-relaxed">
-                        {item.a}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+          {FAQ_DATA.map(section => (
+            <div key={section.category} className="mb-8">
+              <h2 className="mb-4 font-[family-name:var(--font-hind)] text-lg font-semibold text-[var(--color-accent)] flex items-center gap-2">
+                <HelpCircle className="h-5 w-5" />
+                {section.category}
+              </h2>
+              <div className="space-y-2">
+                {section.items.map((item, i) => {
+                  const key = `${section.category}-${i}`;
+                  const isOpen = openIndex === key;
+                  return (
+                    <div key={key} className="rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] overflow-hidden">
+                      <button
+                        onClick={() => setOpenIndex(isOpen ? null : key)}
+                        className="flex w-full items-center justify-between px-5 py-4 text-left text-sm font-medium text-[var(--color-foreground)] hover:bg-[var(--color-muted)]/50 transition-colors cursor-pointer"
+                        aria-expanded={isOpen}
+                      >
+                        {item.q}
+                        <ChevronDown className={`h-4 w-4 shrink-0 text-[var(--color-muted-foreground)] transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
+                      </button>
+                      {isOpen && (
+                        <div className="border-t border-[var(--color-border)] px-5 py-4 text-sm text-[var(--color-muted-foreground)] leading-relaxed bg-[var(--color-muted)]/30">
+                          {item.a}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
 
-        {/* Still need help */}
-        <Card className="mt-12 text-center">
-          <h2 className="font-[family-name:var(--font-hind)] text-xl font-bold text-[var(--color-foreground)]">Still need help?</h2>
-          <p className="mt-2 text-[var(--color-muted-foreground)]">Reach out to us through any of these channels</p>
-          <div className="mt-6 flex flex-wrap justify-center gap-4">
-            <a href="tel:1800XXXXXXX" className="flex items-center gap-2 rounded-lg bg-[var(--color-primary)] px-6 py-3 text-sm font-medium text-white hover:bg-[var(--color-primary-dark)] transition-colors">
-              <Phone className="h-4 w-4" /> Call: 1800-XXX-XXXX
-            </a>
-            <a href="https://wa.me/911800XXXXXXX?text=Hi%2C%20I%20need%20help%20with%20my%20complaint" target="_blank" rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-lg bg-green-600 px-6 py-3 text-sm font-medium text-white hover:bg-green-700 transition-colors">
-              <MessageCircle className="h-4 w-4" /> WhatsApp Us
-            </a>
-          </div>
-        </Card>
+          {/* Still need help */}
+          <Card className="mt-12 text-center" glow>
+            <h2 className="font-[family-name:var(--font-hind)] text-xl font-bold text-[var(--color-foreground)]">Still need help?</h2>
+            <p className="mt-2 text-[var(--color-muted-foreground)]">Reach out to us through any of these channels</p>
+            <div className="mt-6 flex flex-wrap justify-center gap-4">
+              <a href="tel:1800XXXXXXX">
+                <Button size="lg">
+                  <Phone className="h-5 w-5" /> Call: 1800-XXX-XXXX
+                </Button>
+              </a>
+              <a href="https://wa.me/911800XXXXXXX?text=Hi%2C%20I%20need%20help%20with%20my%20complaint" target="_blank" rel="noopener noreferrer">
+                <Button size="lg" variant="secondary">
+                  <MessageCircle className="h-5 w-5" /> WhatsApp Us
+                </Button>
+              </a>
+            </div>
+          </Card>
+        </div>
       </main>
       <Footer />
     </>
