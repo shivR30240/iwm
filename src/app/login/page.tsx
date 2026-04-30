@@ -96,28 +96,28 @@ export default function LoginPage() {
       </div>
 
       {/* Right - Login Form */}
-      <div className="flex flex-1 flex-col justify-center px-6 py-12 sm:px-12 lg:px-16 border-l border-[var(--color-border)]">
+      <div className="flex flex-1 flex-col justify-center px-6 py-12 sm:px-12 lg:px-16 lg:border-l border-[var(--color-border)]">
         <div className="mx-auto w-full max-w-sm">
           {/* Mobile logo */}
-          <div className="mb-10 lg:hidden">
-            <Link href="/" className="group inline-flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--color-accent)] to-[var(--color-accent-dark)]">
-                <Phone className="h-5 w-5 text-[var(--color-primary)]" />
+          <div className="mb-12 lg:hidden">
+            <Link href="/" className="group inline-flex items-center gap-4">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--color-accent)] to-[var(--color-accent-dark)]">
+                <Phone className="h-6 w-6 text-[var(--color-primary)]" />
               </div>
-              <span className="text-lg font-bold text-[var(--color-foreground)]">Voice-Connect</span>
+              <span className="text-xl font-bold text-[var(--color-foreground)]">Voice-Connect</span>
             </Link>
           </div>
 
-          <div className="mb-8">
+          <div className="mb-10">
             <h2 className="font-[family-name:var(--font-hind)] text-3xl font-bold text-[var(--color-foreground)]">
               Welcome back
             </h2>
-            <p className="mt-2 text-[var(--color-muted-foreground)]">
+            <p className="mt-3 text-[var(--color-muted-foreground)]">
               Sign in to access your dashboard
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-6">
             <Input 
               label="Email" 
               type="email" 
@@ -150,39 +150,41 @@ export default function LoginPage() {
               </div>
             )}
 
-            <Button type="submit" size="lg" className="w-full" disabled={loading}>
-              {loading ? (
-                <span className="h-5 w-5 animate-spin rounded-full border-2 border-[var(--color-primary)] border-t-transparent" />
-              ) : (
-                <LogIn className="h-5 w-5" />
-              )}
-              {loading ? "Signing in..." : "Sign In"}
-            </Button>
+            <div className="pt-2">
+              <Button type="submit" size="lg" className="w-full" disabled={loading}>
+                {loading ? (
+                  <span className="h-5 w-5 animate-spin rounded-full border-2 border-[var(--color-primary)] border-t-transparent" />
+                ) : (
+                  <LogIn className="h-5 w-5" />
+                )}
+                {loading ? "Signing in..." : "Sign In"}
+              </Button>
+            </div>
           </form>
 
           {/* Demo Accounts */}
-          <div className="mt-10">
+          <div className="mt-12">
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-[var(--color-border)]" />
               </div>
               <div className="relative flex justify-center text-xs">
-                <span className="bg-[var(--color-background)] px-3 text-[var(--color-muted-foreground)] uppercase tracking-wider">
+                <span className="bg-[var(--color-background)] px-4 text-[var(--color-muted-foreground)] uppercase tracking-wider">
                   Demo Accounts
                 </span>
               </div>
             </div>
             
-            <div className="mt-6 grid grid-cols-2 gap-3">
+            <div className="mt-8 grid grid-cols-2 gap-4">
               {DEMO_ACCOUNTS.map(acc => (
                 <button 
                   key={acc.email} 
                   onClick={() => fillDemo(acc)}
-                  className="group flex items-center gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] px-4 py-3 text-left transition-all hover:border-[var(--color-accent)]/30 hover:bg-[var(--color-muted)] cursor-pointer"
+                  className="group flex items-center gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] px-4 py-4 text-left transition-all hover:border-[var(--color-accent)]/30 hover:bg-[var(--color-muted)] cursor-pointer"
                 >
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-[var(--color-foreground)] truncate">{acc.role}</p>
-                    <p className="text-xs text-[var(--color-muted-foreground)] truncate">{acc.email.split("@")[0]}</p>
+                    <p className="text-xs text-[var(--color-muted-foreground)] truncate mt-1">{acc.email.split("@")[0]}</p>
                   </div>
                   <ArrowRight className="h-4 w-4 text-[var(--color-muted-foreground)] opacity-0 group-hover:opacity-100 transition-opacity" />
                 </button>
@@ -190,7 +192,7 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <p className="mt-8 text-center text-sm text-[var(--color-muted-foreground)]">
+          <p className="mt-10 text-center text-sm text-[var(--color-muted-foreground)]">
             <Link href="/" className="text-[var(--color-accent)] hover:text-[var(--color-accent-light)] transition-colors">
               Back to home
             </Link>

@@ -11,7 +11,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ className, label, error, helperText, id, ...props }, ref) => {
     const inputId = id || label?.toLowerCase().replace(/\s+/g, "-");
     return (
-      <div className="space-y-2">
+      <div className="flex flex-col gap-2.5">
         {label && (
           <label htmlFor={inputId} className="block text-sm font-medium text-[var(--color-foreground)]">
             {label}
